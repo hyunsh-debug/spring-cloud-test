@@ -1,0 +1,16 @@
+server:
+  port: 8081 # 0번 포트는 랜덤 포트를 의미함
+
+spring:
+  application:
+    name: site-catalog-service
+    
+eureka:
+  instance:
+    instance-id: ${spring.cloud.client.ip-address}:${spring.application.instance_id:${random.value}}
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true #자신을 Eureka에 등록
+    fetch-registry: true #다른 서비스들을 조회함
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # Eureka 서버의 주소

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.sitecatalog.mapper.COMMON">
+    <sql id="insertSystemField">
+        , FST_RGST_DTM
+        , FST_RGST_USR_ID
+        , FST_RGST_PRG_ID
+        , FST_RGST_DEPT_ID
+        , FNL_MDFC_DTM
+        , FNL_MDFC_USR_ID
+        , FNL_MDFC_PRG_ID
+        , FNL_MDFC_DEPT_ID
+    </sql>
+</mapper>

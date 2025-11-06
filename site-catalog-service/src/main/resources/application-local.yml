@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    oracle:
+      driverClassName: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+      jdbcUrl: jdbc:log4jdbc:oracle:thin:@127.0.0.1:5521/DEV
+      username: "test"
+      password: "test"
+  mybatis:
+    oracle-mapper: classpath:mybatis/sql/**/*.xml
+    config: classpath:mybatis/config/mybatis-config.xml

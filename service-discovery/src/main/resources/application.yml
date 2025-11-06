@@ -1,0 +1,11 @@
+server:
+  port: 8761
+  
+spring:
+  application:
+    name: service-discovery
+    
+eureka:
+  client:
+    register-with-eureka: false #자신을 Eureka에 등록할지 여부(false: 등록하지 않음)
+    fetch-registry: false #다른 서비스들을 조회하지 않음

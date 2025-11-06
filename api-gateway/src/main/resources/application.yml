@@ -1,0 +1,34 @@
+server:
+  port: 8000
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # auth-service 자체는 필터 제외 (로그인/검증 엔드포인트 열어둔다)
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/sso/**,/auth/**
+
+        # /sites/** : 로그인 체크 안 함
+        - id: site-catalog-service
+          uri: lb://site-catalog-service
+          predicates:
+            - Path=/sites/**
+          filters:
+            - name: AuthFilter
+              args:
+                authRequired: true # 추후 default-filters 설정 시 유용
+                requiredRole: ADMIN
+
+
